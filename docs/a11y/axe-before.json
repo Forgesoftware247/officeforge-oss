@@ -1,0 +1,92 @@
+{
+ "/": {
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 20
+   }
+  ],
+  "smallTargets": 0,
+  "horizontalOverflow": false
+ },
+ "/pipeline": {
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 16
+   },
+   {
+    "id": "select-name",
+    "impact": "critical",
+    "n": 5
+   }
+  ],
+  "smallTargets": 2,
+  "horizontalOverflow": false
+ },
+ "/workspace": {
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 3
+   },
+   {
+    "id": "label",
+    "impact": "critical",
+    "n": 17
+   },
+   {
+    "id": "select-name",
+    "impact": "critical",
+    "n": 57
+   }
+  ],
+  "smallTargets": 91,
+  "horizontalOverflow": false
+ },
+ "/companies/aaaaaaaa-0000-4000-8000-000000000001": {
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 4
+   },
+   {
+    "id": "label",
+    "impact": "critical",
+    "n": 3
+   },
+   {
+    "id": "select-name",
+    "impact": "critical",
+    "n": 11
+   }
+  ],
+  "smallTargets": 14,
+  "horizontalOverflow": false
+ },
+ "/contacts/bbbbbbbb-0000-4000-8000-000000000001": {
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 4
+   },
+   {
+    "id": "label",
+    "impact": "critical",
+    "n": 2
+   },
+   {
+    "id": "select-name",
+    "impact": "critical",
+    "n": 10
+   }
+  ],
+  "smallTargets": 13,
+  "horizontalOverflow": false
+ }
+}

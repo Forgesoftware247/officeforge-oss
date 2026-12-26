@@ -1,0 +1,36 @@
+---
+description: OfficeForge coding standards and verified commands
+globs: "**/*"
+alwaysApply: true
+---
+
+# OfficeForge
+
+App lives in `app-v1/`. Run npm scripts from `app-v1/`.
+
+## Stack
+
+- Next.js 15, React 19, TypeScript
+- PostgreSQL via `pg`
+- Tests: `npm test` runs `typecheck` then `node --test tests/*.test.mjs`
+- There is **no** `lint` script. Use `npm run typecheck`.
+
+## Standards
+
+- Never set `OF_DEMO_SETUP` on a shared database.
+- Never commit secrets or personal data.
+- Flags stay off by default.
+- Match existing tokens and 44px controls when you touch UI.
+
+## Verified scripts
+
+```
+npm run dev
+npm run build
+npm start
+npm run typecheck
+npm test
+npm run test:integration
+npm run db:local
+npm run db:demo
+```

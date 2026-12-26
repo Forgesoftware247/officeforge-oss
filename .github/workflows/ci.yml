@@ -1,0 +1,169 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "**"
+      - "!**/*.md"
+      - "!docs/**"
+      - "!.cursor/**"
+      # Re-include Markdown that app code reads (icon notices).
+      - "app-v1/**/*.md"
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, labeled]
+    paths:
+      - "**"
+      - "!**/*.md"
+      - "!docs/**"
+      - "!.cursor/**"
+      # Re-include Markdown that app code reads (icon notices).
+      - "app-v1/**/*.md"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One run per PR (or per ref); a newer push cancels the older PR run.
+# main pushes, manual runs and labels other than run-e2e get their own
+# group, so they never cancel (or get cancelled by) a real PR run.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}${{ (github.ref == 'refs/heads/main' || (github.event.action == 'labeled' && github.event.label.name != 'run-e2e')) && format('-{0}', github.run_id) || '' }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+# Jobs run on the org self-hosted runner (forge-box, label forge-heavy).
+# If it is down, an admin can set the org/repo variable FORGE_HEAVY_RUNS_ON
+# to "ubuntu-latest" (JSON string) to fall back to GitHub-hosted runners.
+#
+# Fast checks (unit, build, Postgres API smoke) run on every push, drafts
+# too: green CI on a draft is the review proof. The browser release check
+# runs only when the PR is ready for review, on main, on workflow_dispatch,
+# or once when the 'run-e2e' label is added (re-add it to run again).
+
+jobs:
+  app:
+    name: Typecheck, unit tests, and build
+    if: github.event.action != 'labeled' || github.event.label.name == 'run-e2e'
+    runs-on: ${{ fromJSON(vars.FORGE_HEAVY_RUNS_ON || '["self-hosted","forge-heavy"]') }}
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: app-v1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: app-v1/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+        env:
+          NODE_OPTIONS: --max-old-space-size=3072
+      - name: Clean workspace (self-hosted)
+        if: always() && runner.environment == 'self-hosted'
+        run: |
+          cd "$GITHUB_WORKSPACE"
+          git clean -ffdxq || true
+
+  integration:
+    # API smoke tests against a throwaway Postgres started inside the job
+    # (no service container). No secrets: the database is local to the
+    # runner and the demo passcode is a random per-run value generated
+    # inside the test.
+    name: Postgres smoke tests (schema, gate, pages, API)
+    if: github.event.action != 'labeled' || github.event.label.name == 'run-e2e'
+    runs-on: ${{ fromJSON(vars.FORGE_HEAVY_RUNS_ON || '["self-hosted","forge-heavy"]') }}
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: app-v1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: app-v1/package-lock.json
+      - name: Start throwaway Postgres (in-job, no service container)
+        working-directory: .
+        run: bash .github/ci/pg-throwaway.sh start officeforge_test
+      - name: Point the tests at it (fail if unset, so nothing silently skips)
+        run: |
+          test -n "$PGPORT" || { echo "::error::throwaway Postgres not started"; exit 1; }
+          echo "OF_TEST_DATABASE_URL=postgres://postgres:$PGPASSWORD@127.0.0.1:$PGPORT/officeforge_test" >> "$GITHUB_ENV"
+      - run: npm ci
+      - run: npm run build
+        env:
+          NODE_OPTIONS: --max-old-space-size=3072
+      - run: npm run test:integration
+      - name: Stop throwaway Postgres
+        if: always()
+        working-directory: .
+        run: bash .github/ci/pg-throwaway.sh stop
+      - name: Clean workspace (self-hosted)
+        if: always() && runner.environment == 'self-hosted'
+        run: |
+          cd "$GITHUB_WORKSPACE"
+          git clean -ffdxq || true
+
+  release:
+    # Flags-off ship check: inventory, typecheck, unit tests, production
+    # build, and a browser smoke of the core CRM. Postgres is a throwaway
+    # cluster started inside the job. No feature flag is set. No secret is read.
+    name: Flags-off release check
+    if: github.event_name != 'pull_request' || (github.event.action == 'labeled' && github.event.label.name == 'run-e2e') || (github.event.action != 'labeled' && !github.event.pull_request.draft)
+    runs-on: ${{ fromJSON(vars.FORGE_HEAVY_RUNS_ON || '["self-hosted","forge-heavy"]') }}
+    timeout-minutes: 30
+    env:
+      NODE_OPTIONS: --max-old-space-size=3072
+    defaults:
+      run:
+        working-directory: app-v1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: app-v1/package-lock.json
+      - name: Start throwaway Postgres (in-job, no service container)
+        working-directory: .
+        run: bash .github/ci/pg-throwaway.sh start officeforge_release
+      - name: Point the tests at it (fail if unset, so nothing silently skips)
+        run: |
+          test -n "$PGPORT" || { echo "::error::throwaway Postgres not started"; exit 1; }
+          echo "OF_TEST_DATABASE_URL=postgres://postgres:$PGPASSWORD@127.0.0.1:$PGPORT/officeforge_release" >> "$GITHUB_ENV"
+      - run: npm ci
+      - name: Per-job Playwright browser dir (inside RUNNER_TEMP)
+        run: echo "PLAYWRIGHT_BROWSERS_PATH=$RUNNER_TEMP/ms-playwright" >> "$GITHUB_ENV"
+      - name: Cache Playwright browsers (keyed on the Playwright version)
+        if: runner.environment == 'github-hosted'
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('app-v1/package-lock.json') }}-chromium
+      - name: Install Playwright Chromium
+        run: |
+          # System libraries: preinstalled on forge-box; installed via sudo only on GitHub-hosted Ubuntu.
+          if [ "$RUNNER_ENVIRONMENT" = "github-hosted" ] && [ "$RUNNER_OS" = "Linux" ]; then npx playwright install --with-deps chromium; else npx playwright install chromium; fi
+      - run: npm run release:check
+      - name: Upload flags-off screenshots
+        if: always()
+        # Artifact storage is a paid quota; a full quota must not fail a job whose tests passed.
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: flags-off-screenshots
+          path: shots
+          retention-days: 14
+      - name: Stop throwaway Postgres
+        if: always()
+        working-directory: .
+        run: bash .github/ci/pg-throwaway.sh stop
+      - name: Clean workspace (self-hosted)
+        if: always() && runner.environment == 'self-hosted'
+        run: |
+          cd "$GITHUB_WORKSPACE"
+          git clean -ffdxq || true

@@ -1,0 +1,22 @@
+/* Loading, error, not-found, and empty states. Kept in its own file so it
+   layers cleanly under the FF_THEME refresh (OF#9) without touching
+   globals.css or the theme files. Colors follow the --ff-* theme tokens when
+   OF#9 is present (light and dark), and fall back to the current palette. */
+.state-panel{background:var(--ff-surface,#fff);color:var(--ff-text,#14191f);border:1px solid var(--ff-border,#e1e8eb);border-radius:14px;padding:28px 22px;margin:16px 0;text-align:center}
+.state-panel h1{font-size:22px;margin:6px 0 8px;color:inherit}
+.state-panel p{color:var(--ff-text-muted,#4c606a);max-width:520px;margin:0 auto 14px;line-height:1.5}
+.state-panel .state-kicker{display:block;color:var(--ff-text-muted,#52616b);letter-spacing:1.5px;font-weight:700;font-size:11px}
+.state-panel .state-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.state-panel .state-actions a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:8px;background:var(--ff-surface-2,#e9eff1);color:var(--ff-text-2,#233e49);text-decoration:none}
+.state-panel code{font-size:11px;color:var(--ff-text-muted,#52616b)}
+.state-icon{width:44px;height:44px;border-radius:50%;margin:0 auto 6px;display:grid;place-items:center;font-size:20px;background:var(--ff-primary-soft,#fff5e8);color:var(--ff-primary-text,#9b4e21)}
+.state-error .state-icon{background:var(--ff-danger-soft,#fdecea);color:var(--ff-danger-text,#a3321f)}
+.empty-state{border:1px dashed var(--ff-border-strong,#cfdbe0);border-radius:12px;padding:14px 16px;margin:8px 0 16px;color:var(--ff-text-muted,#4c606a);background:var(--ff-surface-2,#fafcfc)}
+.empty-state b{display:block;color:var(--ff-text-2,#233e49);margin-bottom:2px}
+.skeleton{background:linear-gradient(90deg,var(--ff-surface-3,#dde6ea) 0%,var(--ff-surface-2,#eef3f5) 50%,var(--ff-surface-3,#dde6ea) 100%);background-size:200% 100%;animation:skeleton-shimmer 1.2s ease-in-out infinite;border-radius:10px}
+.skeleton-line{height:14px;margin:8px 0}
+.skeleton-title{height:30px;width:220px;margin:6px 0 18px}
+.skeleton-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.skeleton-card{height:96px}
+@keyframes skeleton-shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.skeleton{animation:none}}

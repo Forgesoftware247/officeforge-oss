@@ -1,0 +1,143 @@
+{
+  "board": "other",
+  "title": "Other businesses",
+  "version": 1,
+  "updated": "2026-12-01",
+  "source": "Fictional Forge Software and Forge Inventions items for local development.",
+  "note": "Seed file for this board. Members are names on a board, not login accounts.",
+  "members": [
+    {
+      "id": "alex",
+      "name": "Alex Rivera",
+      "role": "Owner",
+      "email": "alex.rivera@example.com",
+      "access": "Holds the demo passcode. Owns every decision on every board."
+    }
+  ],
+  "columns": [
+    { "key": "todo", "label": "To do" },
+    { "key": "waiting", "label": "Waiting on owner" },
+    { "key": "in_progress", "label": "In progress" },
+    { "key": "done", "label": "Done" }
+  ],
+  "tasks": [
+    {
+      "id": "bedbreeze-gate-c",
+      "title": "Sample product study is parked ($100.00)",
+      "detail": "Parked demo card. No purchase. The figure is invented.",
+      "project": "Forge Inventions",
+      "priority": "low",
+      "column": "todo",
+      "links": [],
+      "steps": ["No buy right now.", "Leave this in To do until the owner reopens it."],
+      "due": null,
+      "assignee": "alex"
+    },
+    {
+      "id": "bench-rollout",
+      "title": "Go or no-go: publish the sample 3D test bench",
+      "detail": "Preview lists fictional pilots. Nothing is published from this seed.",
+      "project": "Forge Inventions",
+      "priority": "high",
+      "column": "waiting",
+      "links": [{ "label": "Sample bench preview", "href": "https://example.com/bench/" }],
+      "steps": ["Open the sample bench index.", "Leave a note: go or no-go."],
+      "due": null,
+      "assignee": "alex"
+    },
+    {
+      "id": "inventions-deposits",
+      "title": "Set sample waitlist and deposit rules",
+      "detail": "Planning only. No deposits are taken.",
+      "project": "Forge Inventions",
+      "priority": "medium",
+      "column": "waiting",
+      "links": [],
+      "steps": ["Leave a note with the sample deposit rules.", "Keep the waitlist offline."],
+      "due": null,
+      "assignee": "alex"
+    },
+    {
+      "id": "van-pick",
+      "title": "Pick the sample compliance van (design only)",
+      "detail": "Decided in the demo seed. No spend.",
+      "project": "Forge Inventions",
+      "priority": "medium",
+      "column": "done",
+      "links": [],
+      "steps": ["Already decided: design only."],
+      "due": null,
+      "assignee": "alex",
+      "previousColumn": "waiting",
+      "action": "killed",
+      "actedAt": "2026-11-30T23:57:00.000Z",
+      "done": true
+    },
+    {
+      "id": "generator-biz",
+      "title": "Park the sample generator-business idea",
+      "detail": "Parked. Naming can wait.",
+      "project": "Harbor Lawn Care",
+      "priority": "low",
+      "column": "todo",
+      "links": [],
+      "steps": ["This stays parked until the owner says otherwise."],
+      "due": null,
+      "assignee": "alex"
+    },
+    {
+      "id": "dealer-outreach",
+      "title": "Keep sample dealer outreach parked",
+      "detail": "Nothing is sent from this board.",
+      "project": "Forge Software",
+      "priority": "low",
+      "column": "todo",
+      "links": [],
+      "steps": ["Finish the CAN-SPAM card first."],
+      "due": null,
+      "assignee": "alex"
+    },
+    {
+      "id": "tradecurrent",
+      "title": "Keep the sample TradeCurrent launch parked",
+      "detail": "No filing, domain purchase, or deploy.",
+      "project": "Forge Software",
+      "priority": "low",
+      "column": "done",
+      "links": [],
+      "steps": ["Already parked in the demo seed."],
+      "due": null,
+      "assignee": "alex",
+      "previousColumn": "todo",
+      "action": "killed",
+      "actedAt": "2026-11-30T23:57:00.000Z",
+      "done": true
+    },
+    {
+      "id": "twilio-lapse",
+      "title": "Let the sample messaging trial lapse",
+      "detail": "Decided in the demo seed.",
+      "project": "Forge Software",
+      "priority": "low",
+      "due": "2026-11-22",
+      "column": "done",
+      "links": [],
+      "steps": ["Already decided: let it lapse."],
+      "assignee": "alex",
+      "done": true
+    },
+    {
+      "id": "lemon-decision",
+      "title": "Choose a sample checkout for the demo kit",
+      "detail": "Decided. Opening an account is a separate card.",
+      "project": "Forge Software",
+      "priority": "medium",
+      "column": "done",
+      "links": [{ "label": "Sample checkout", "href": "https://example.com/checkout" }],
+      "steps": ["Already decided in the demo seed."],
+      "due": null,
+      "assignee": "alex",
+      "done": true
+    }
+  ]
+}

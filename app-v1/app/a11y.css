@@ -1,0 +1,58 @@
+/* Accessibility + phone layout pass. Its own file (imported by AppNav) so it
+   layers under the FF_THEME refresh without editing the theme files.
+   Targets: WCAG 2.1 AA, and 44px touch targets for field staff on Android. */
+
+/* Keyboard users always see where they are.
+   Specificity beats the theme's `select:focus, input:focus { outline: none }`,
+   which otherwise removes the ring. #1f6feb stays at least 3:1 on white and
+   on the navy chrome (the theme focus blue does not). */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible{outline:3px solid #1f6feb;outline-offset:2px;border-radius:6px}
+main input:focus-visible,
+main select:focus-visible,
+main textarea:focus-visible,
+main button:focus-visible,
+nav.app-nav a:focus-visible{outline:3px solid #1f6feb;outline-offset:2px}
+main.app-main:focus{outline:none}
+
+/* Skip link: hidden until focused, then pinned top-left. */
+.skip-link{position:absolute;left:8px;top:-60px;z-index:10;background:#fff;color:#172630;padding:12px 16px;border-radius:8px;font-weight:700;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.skip-link:focus{top:8px}
+
+/* Touch targets. Inline styles set padding only, so a min-height wins. */
+main :where(input:not([type=checkbox]):not([type=radio]):not([type=hidden]), select, button, textarea){min-height:44px}
+main :where(input[type=checkbox], input[type=radio]){width:22px;height:22px;margin:0 6px 0 0;accent-color:#b35a1c}
+main label:has(> input[type=checkbox]){min-height:44px}
+main textarea{min-height:88px}
+
+/* Phones: forms stack into full-width fields; 16px text stops zoom-on-focus.
+   The bottom nav is position:fixed, so scroll-padding / scroll-margin keep a
+   focused control above it instead of parked underneath. */
+@media (max-width:760px){
+  html{scroll-padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+  main :where(a, button, input, select, textarea, summary){scroll-margin-bottom:calc(88px + env(safe-area-inset-bottom));scroll-margin-top:12px}
+  main form{gap:10px !important}
+  main form > :where(input:not([type=checkbox]):not([type=radio]), select, textarea){flex:1 1 100%;width:100%;font-size:16px}
+  main form > button{flex:1 1 auto}
+  main ul{padding-left:18px}
+  main li{margin:6px 0;line-height:1.5;overflow-wrap:anywhere}
+  main h2{margin-top:24px}
+  /* Record names and search hits are the way into a contact, company, or deal. */
+  main .dash-list a,
+  main ul:not(.my-tasks-links):not(.my-tasks-steps) > li > a,
+  main p > a:only-child{display:inline-flex;align-items:center;min-height:44px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
+}
+
+/* Forge icon set (Lucide geometry) — nav + inline status icons */
+.ff-icon{flex:none;vertical-align:-0.2em}
+@media (max-width: 640px){
+  /* Six labels share ~390px. At 12px, "Workspace" paints over Setup.
+     9.5px with no side padding still fits in DejaVu Sans (wider than Inter,
+     and the face CI uses when Inter is not installed). The span ellipsizes
+     only if a label is still too long. */
+  nav.app-nav a[href]{flex-direction:column;gap:2px;font-size:9.5px;line-height:1.15;padding:6px 0;min-width:44px;max-width:100%}
+  nav.app-nav a[href] span{display:block;min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+}

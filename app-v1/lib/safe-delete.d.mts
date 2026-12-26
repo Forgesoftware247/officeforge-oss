@@ -1,0 +1,11 @@
+export type DeleteState = 'idle' | 'confirming' | 'deleting' | 'done';
+export type DeleteEvent = 'ask' | 'keep' | 'escape' | 'confirm' | 'failed' | 'done';
+export function isSafeDeleteEnabled(value: unknown): boolean;
+export function confirmQuestion(what: string, name?: string | null): string;
+export function nextDeleteState(state: DeleteState, event: DeleteEvent): DeleteState;
+export function rowOf(el: Element | null): Element | null;
+export function headingBefore(el: Element | null): Element | null;
+export function pickFocusTarget(row: Element | null): HTMLElement | null;
+export function focusPlan(row: Element | null): { sibling: HTMLElement | null; heading: HTMLElement | null };
+export function focusAfterDelete(row: Element | null, plan: { sibling: HTMLElement | null; heading: HTMLElement | null } | null, opts?: { settleMs?: number; doc?: Document }): Promise<HTMLElement | null>;
+export function stepLabel(position: number | undefined, channel: string | null | undefined): string;

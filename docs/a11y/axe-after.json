@@ -1,0 +1,27 @@
+{
+ "/": {
+  "violations": [],
+  "smallTargets": 0,
+  "horizontalOverflow": false
+ },
+ "/pipeline": {
+  "violations": [],
+  "smallTargets": 0,
+  "horizontalOverflow": false
+ },
+ "/workspace": {
+  "violations": [],
+  "smallTargets": 3,
+  "horizontalOverflow": false
+ },
+ "/companies/aaaaaaaa-0000-4000-8000-000000000001": {
+  "violations": [],
+  "smallTargets": 0,
+  "horizontalOverflow": false
+ },
+ "/contacts/bbbbbbbb-0000-4000-8000-000000000001": {
+  "violations": [],
+  "smallTargets": 0,
+  "horizontalOverflow": false
+ }
+}

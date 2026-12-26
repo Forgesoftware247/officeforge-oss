@@ -1,0 +1,94 @@
+.my-tasks-board{
+  display:flex;
+  gap:12px;
+  align-items:stretch;
+  overflow-x:auto;
+  padding-bottom:8px;
+  scroll-snap-type:x proximity;
+  -webkit-overflow-scrolling:touch;
+}
+.my-tasks-col{
+  flex:1 0 260px;
+  max-width:100%;
+  min-width:260px;
+  scroll-snap-align:start;
+}
+.my-tasks-col header{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:8px;
+}
+.my-tasks-card-top,.my-tasks-meta,.my-tasks-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  align-items:center;
+}
+.my-tasks-card-top{margin-bottom:8px}
+.my-tasks-meta{margin-top:8px}
+.my-tasks-detail{
+  margin:8px 0 0;
+  color:var(--ff-text-2);
+  font-size:13px;
+  line-height:1.45;
+}
+.my-tasks-project,.my-tasks-priority,.my-tasks-action-tag{
+  display:inline-block;
+  border-radius:99px;
+  padding:3px 8px;
+  font-size:11px;
+  font-weight:700;
+  line-height:1.3;
+}
+.my-tasks-project{background:var(--ff-surface-2);border:1px solid var(--ff-border);color:var(--ff-text-2)}
+.my-tasks-project-forge-software{background:color-mix(in srgb,var(--ff-primary) 12%,transparent);color:var(--ff-primary-text);border-color:color-mix(in srgb,var(--ff-primary) 28%,transparent)}
+.my-tasks-project-harbor-lawn-care{background:#e8f5e9;color:#1b5e20;border:1px solid #c8e6c9}
+.my-tasks-project-forge-inventions{background:#e3f2fd;color:#0d47a1;border:1px solid #bbdefb}
+.my-tasks-project-sites-links{background:#f3e5f5;color:#6a1b9a;border:1px solid #e1bee7}
+.my-tasks-priority-high{background:var(--ff-danger-soft);color:var(--ff-danger-text)}
+.my-tasks-priority-medium{background:var(--ff-primary-soft);color:var(--ff-primary-text)}
+.my-tasks-priority-low{background:var(--ff-surface-2);color:var(--ff-text-2)}
+.my-tasks-action-approved{background:#e3f4e6;color:#1f6b2c}
+.my-tasks-action-killed{background:var(--ff-danger-soft);color:var(--ff-danger-text)}
+.my-tasks-action-later{background:var(--ff-surface-2);color:var(--ff-text-2)}
+.my-tasks-overdue{color:var(--ff-danger-text);font-weight:700}
+.my-tasks-link{display:inline-block;margin-top:8px;font-size:13px;font-weight:700}
+.my-tasks-actions{margin-top:10px}
+.my-tasks-actions button{padding:8px 10px;min-height:44px;flex:1 1 auto}
+button.my-tasks-kill{background:var(--ff-danger-soft);color:var(--ff-danger-text);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ff-danger) 35%,transparent)}
+@media(max-width:760px){
+  .my-tasks-board{padding-bottom:16px}
+  .my-tasks-col{flex-basis:min(84vw,320px)}
+}
+[data-mode=dark] .my-tasks-project-harbor-lawn-care{background:#16321a;color:#b7e0bc;border-color:#2c4f32}
+[data-mode=dark] .my-tasks-project-forge-inventions{background:#13263a;color:#9ec9f0;border-color:#1f3d57}
+[data-mode=dark] .my-tasks-project-sites-links{background:#2a1a32;color:#e0b8ef;border-color:#3d2750}
+[data-mode=dark] .my-tasks-action-approved{background:#16321a;color:#b7e0bc}
+.my-tasks-toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.my-tasks-links{margin:8px 0 0;padding:0;list-style:none}
+.my-tasks-links li{margin:0 0 4px}
+.my-tasks-link{display:inline;margin-top:0;font-size:13px;font-weight:700}
+.my-tasks-steps{margin:10px 0 0;padding-left:1.2em;color:var(--ff-text-2);font-size:13px;line-height:1.45}
+.my-tasks-steps li{margin:0 0 6px}
+.my-tasks-done{display:flex;align-items:center;gap:8px;margin-top:12px;font-weight:700;min-height:44px;cursor:pointer}
+.my-tasks-done input{width:20px;height:20px;accent-color:var(--ff-primary)}
+.my-tasks-notes-label{display:block;margin-top:10px;font-size:12px;font-weight:700;color:var(--ff-text-2)}
+.my-tasks-notes{width:100%;margin-top:4px;box-sizing:border-box;border:1px solid var(--ff-border);border-radius:var(--ff-radius-sm);background:var(--ff-surface);color:inherit;padding:8px;font:inherit;font-size:13px;line-height:1.4;min-height:88px;resize:vertical}
+.my-tasks-card.is-done{opacity:.86}
+.my-tasks-card.is-done b{text-decoration:line-through}
+
+/* Boards, members, assignee, source */
+.my-tasks-boards{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
+.my-tasks-board-tab{display:inline-block;padding:8px 14px;min-height:40px;border-radius:99px;border:1px solid var(--ff-border);background:var(--ff-surface-2);color:var(--ff-text-2);font-weight:700;font-size:14px;text-decoration:none}
+.my-tasks-board-tab.is-current{background:var(--ff-primary);color:#fff;border-color:var(--ff-primary)}
+.my-tasks-members{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;justify-content:space-between;margin:0 0 12px}
+.my-tasks-members ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.my-tasks-members li{display:flex;flex-direction:column;gap:2px;padding:8px 12px;border:1px solid var(--ff-border);border-radius:10px;background:var(--ff-surface-2);max-width:340px}
+.my-tasks-members small{color:var(--ff-text-2);font-size:12px;line-height:1.35}
+.my-tasks-filter{display:flex;gap:6px}
+.my-tasks-filter button{min-height:40px;padding:6px 12px;border-radius:99px;border:1px solid var(--ff-border);background:var(--ff-surface-2);font-weight:700}
+.my-tasks-filter button.is-on{background:var(--ff-primary);color:#fff;border-color:var(--ff-primary)}
+.my-tasks-assignee{display:inline-block;border-radius:99px;padding:3px 8px;font-size:11px;font-weight:700;background:var(--ff-surface-2);border:1px solid var(--ff-border);color:var(--ff-text)}
+.my-tasks-next{margin:8px 0 0;font-size:13px;line-height:1.45}
+.my-tasks-source{margin:6px 0 0;font-size:12px;line-height:1.4;color:var(--ff-text-2)}
